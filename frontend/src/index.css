@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background-primary text-text-primary font-sans antialiased overflow-hidden;
+    background-image: linear-gradient(to bottom right, #F9FAFB, #F3F4F6);
+  }
+
+  /* Custom Scrollbar - Minimal & Light */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400 transition-colors;
+  }
+}
+
+@layer components {
+
+  /* Modern Glassmorphism Utilities */
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-soft;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-lg border border-white/60 rounded-2xl shadow-soft transition-all duration-500 hover:shadow-lift hover:-translate-y-1 relative overflow-hidden;
+  }
+
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/40 to-transparent opacity-0 transition-opacity duration-500;
+  }
+
+  .glass-card:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Form Elements - Clean & Minimal */
+  .input-field {
+    @apply bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all shadow-sm;
+  }
+
+  /* Buttons - Floating & Premium */
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-semibold py-2.5 px-6 rounded-xl transition-all shadow-lg shadow-primary-500/20 hover:shadow-primary-500/40 active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 font-medium py-2.5 px-6 rounded-xl transition-all shadow-sm hover:shadow-md active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .btn-danger {
+    @apply bg-white text-status-danger border border-status-danger/20 hover:bg-status-danger/5 py-2 px-4 rounded-xl transition-colors font-medium;
+  }
+
+  /* Status Badges - Pill Shape */
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide flex items-center gap-1.5 w-fit;
+  }
+
+  /* Status Colors with Light Theme Opacity */
+  .badge-success {
+    @apply bg-status-success/10 text-status-success border border-status-success/20;
+  }
+
+  .badge-warning {
+    @apply bg-status-warning/10 text-status-warning border border-status-warning/20;
+  }
+
+  .badge-danger {
+    @apply bg-status-danger/10 text-status-danger border border-status-danger/20;
+  }
+
+  .badge-info {
+    @apply bg-status-info/10 text-status-info border border-status-info/20;
+  }
+
+  .badge-teal {
+    @apply bg-accent-teal/10 text-accent-teal border border-accent-teal/20;
+  }
+
+  /* Typography Utilities */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-accent-teal;
+  }
+
+  .h1-title {
+    @apply text-3xl font-bold text-gray-900 tracking-tight;
+  }
+
+  .h2-subtitle {
+    @apply text-xl font-semibold text-gray-700 tracking-tight;
+  }
+}
+
+/* Animations */
+.animate-enter {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
